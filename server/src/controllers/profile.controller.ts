@@ -4,13 +4,16 @@ import type { AuthRequest } from "../types/auth.types.js";
 import { Profile } from "../models/Profile.js";
 import { User } from "../models/User.js";
 import { isValidObjectId } from "../utils/helper.js";
+import { calculateProfileCompletion } from "../utils/profileCompletion.js";
 
 
 export const createProfile = async (req: AuthRequest, res: Response): Promise<void> => {
 
   try {
     // check to ensure token exists & only authenticated user can create profile
-    if (!req.userId) {
+    const userId = req.userId;
+
+    if (!userId) {
       res.status(401).json({
         success: false,
         message: "Unauthorised"
@@ -19,7 +22,7 @@ export const createProfile = async (req: AuthRequest, res: Response): Promise<vo
     };
     // check if user exists
     const existingProfile = await Profile.findOne({
-      userId: req.userId
+      userId
     });
 
     if (existingProfile) {
@@ -31,7 +34,7 @@ export const createProfile = async (req: AuthRequest, res: Response): Promise<vo
     };
 
     // check if user exists
-    const user = await User.findById(req.userId);
+    const user = await User.findById(userId);
 
     if (!user) {
       res.status(404).json({
@@ -58,8 +61,7 @@ export const createProfile = async (req: AuthRequest, res: Response): Promise<vo
       isPublic,
     } = req.body;
 
-    const profile = await Profile.create({
-      userId: req.userId,
+    const profileData = {
       headline,
       bio,
       skills,
@@ -73,11 +75,19 @@ export const createProfile = async (req: AuthRequest, res: Response): Promise<vo
       portfolioUrl,
       profilePicture,
       isPublic,
+    };
+
+    const completionPercentage = calculateProfileCompletion(profileData);
+
+    const profile = await Profile.create({
+      ...profileData,
+      userId,
+      profileCompletionPercentage: completionPercentage
     });
 
     // update user
-    await User.findByIdAndUpdate(req.userId, {
-      profileCompleted: true
+    await User.findByIdAndUpdate(userId, {
+      profileCompleted: completionPercentage >= 80
     });
 
     res.status(201).json({
@@ -161,6 +171,19 @@ export const updateProfile = async (req: AuthRequest, res: Response) => {
       isPublic,
     } = req.body;
 
+    const existingProfile = await Profile.findOne({
+      userId: req.userId
+    });
+
+    if (!existingProfile) {
+      res.status(404).json({
+        success: false,
+        message: "User profile not found",
+      });
+
+      return;
+    }
+
     const updates = Object.fromEntries(
       Object.entries({
         headline,
@@ -179,9 +202,23 @@ export const updateProfile = async (req: AuthRequest, res: Response) => {
       }).filter(([_, value]) => value !== undefined)
     );
 
+    // Combine existing profile with incoming updates
+    const updatedProfileData = {
+      ...existingProfile.toObject(),
+      ...updates
+    }
+
+    const completionPercentage =
+      calculateProfileCompletion(updatedProfileData);
+
     const profile = await Profile.findOneAndUpdate(
-      { userId: req.userId },
-      updates,
+      {
+        userId: req.userId
+      },
+      {
+        ...updates,
+        profileCompletionPercentage: completionPercentage
+      },
       {
         new: true,
         runValidators: true
@@ -195,6 +232,10 @@ export const updateProfile = async (req: AuthRequest, res: Response) => {
       });
       return;
     };
+
+    await User.findByIdAndUpdate(req.userId, {
+      profileCompleted: completionPercentage >= 80,
+    });
 
     res.status(200).json({
       success: true,

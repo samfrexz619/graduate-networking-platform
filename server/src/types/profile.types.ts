@@ -51,4 +51,5 @@ export interface IProfile {
 
   isPublic?: boolean;
   profilePicture?: string;
+  profileCompletionPercentage: number;
 }

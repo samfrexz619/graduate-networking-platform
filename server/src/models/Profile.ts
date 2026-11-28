@@ -113,6 +113,12 @@ const profileSchema = new Schema<IProfile>({
     type: String,
     trim: true,
   },
+  profileCompletionPercentage: {
+    type: Number,
+    default: 0,
+    min: 0,
+    max: 100,
+  },
   profilePicture: String,
 },
   {
