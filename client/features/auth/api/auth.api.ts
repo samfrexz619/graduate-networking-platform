@@ -1,5 +1,5 @@
 import { apiRequest } from "@/lib/api";
-import { ForgotPasswordPayload, ForgotPasswordResponse, GetCurrentUserResponse, LoginRequest, LoginUserResponse, LogoutResponse, RegisterPayload, RegisterResponse, ResendVerificationPayload, ResendVerificationResponse, ResetPasswordPayload, ResetPasswordResponse, VerifyEmailResponse } from "@/types/auth.types";
+import { ForgotPasswordPayload, ForgotPasswordResponse, GetCurrentUserResponse, LoginRequest, LoginUserResponse, LogoutResponse, RegisterPayload, RegisterResponse, ResendVerificationPayload, ResendVerificationResponse, ResetPasswordPayload, ResetPasswordResponse, VerifyEmailResponse } from "@/features/auth/types/auth.types";
 
 
 

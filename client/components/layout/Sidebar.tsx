@@ -9,12 +9,15 @@ import { cn } from 'cn';
 import { logout } from '@/features/auth/api/auth.api';
 import React from 'react';
 import { toast } from '../ui/toast';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface Props {
 
 }
 
 const Sidebar: React.FC<Props> = (props) => {
+
+  const queryClient = useQueryClient();
 
   const pathname = usePathname();
 
@@ -56,11 +59,15 @@ const Sidebar: React.FC<Props> = (props) => {
   const handleLogout = async () => {
     try {
       const res = await logout();
+      // Clear all cached server data
+      queryClient.clear();
+
       toast.add({
         type: "success",
         description: res.message
       });
-      router.push("/auth/login");
+      router.replace("/auth/login");
+      router.refresh();
     } catch (error) {
       const errMessage = error instanceof Error ? error.message : "Something went wrong. Please try again.";
       toast.add({
