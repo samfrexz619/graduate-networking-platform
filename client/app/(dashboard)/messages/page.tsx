@@ -4,12 +4,10 @@ interface Props {
 
 }
 
-const MessagePage: React.FC<Props> = (props) => {
+export default function MessageRoute() {
   return (
-    <div>
-      message app
-    </div>
-  );
+    <section>
+      messages
+    </section>
+  )
 }
-
-export default MessagePage;

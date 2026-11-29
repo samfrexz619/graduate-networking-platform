@@ -18,7 +18,7 @@ const Header: React.FC<Props> = (props) => {
   console.log(initials);
 
   return (
-    <header className='w-full bg-white h-20  border-b border-border px-8 flex justify-between items-center'>
+    <header className='w-full bg-white h-20 border-b border-border px-8 flex justify-between items-center'>
       <div>
 
       </div>

@@ -6,7 +6,7 @@ import { IProfile, ProfileResponse } from "../types/profile.types";
 
 export async function getMyProfile(): Promise<ProfileResponse | null> {
   try {
-    return apiRequest<ProfileResponse | null>(`/profile/me`, {
+    return await apiRequest<ProfileResponse | null>(`/profile/me`, {
       method: "GET"
     });
   } catch (error) {
@@ -21,7 +21,7 @@ export async function getMyProfile(): Promise<ProfileResponse | null> {
 export async function createProfile(
   payload: Partial<IProfile>
 ): Promise<ProfileResponse> {
-  return apiRequest<ProfileResponse>("/profile/", {
+  return apiRequest<ProfileResponse>("/profile", {
     method: "POST",
     body: JSON.stringify(payload)
   });
@@ -35,7 +35,7 @@ export async function updateProfile(payload: Partial<IProfile>): Promise<Profile
 }
 
 export async function getPublicProfile(userId: string): Promise<ProfileResponse> {
-  return apiRequest<ProfileResponse>(`/profile/${userId}`, {
+  return apiRequest<ProfileResponse>(`/profile/${encodeURIComponent(userId)}`, {
     method: "GET"
   })
 }

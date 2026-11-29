@@ -1,14 +1,10 @@
 import DashboardView from '@/features/dashboard/components/DashboardView';
-import React from 'react';
 
-interface Props {
 
-}
-
-const Dashboard: React.FC<Props> = (props) => {
+export default function DefaultRoute() {
   return (
     <DashboardView />
   );
+
 }
 
-export default Dashboard;

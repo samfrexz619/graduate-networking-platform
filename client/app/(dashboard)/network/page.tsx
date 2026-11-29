@@ -1,10 +1,7 @@
 import React from 'react';
 
-interface Props {
 
-}
-
-const NetworkPage: React.FC<Props> = (props) => {
+export default function NetworkRoute() {
   return (
     <div>
       network
@@ -12,4 +9,3 @@ const NetworkPage: React.FC<Props> = (props) => {
   );
 }
 
-export default NetworkPage;

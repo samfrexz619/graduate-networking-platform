@@ -1,10 +1,7 @@
 import React from 'react';
 
-interface Props {
 
-}
-
-const NotificationPage: React.FC<Props> = (props) => {
+export default function NotificationRoute() {
   return (
     <div>
       notificatiojn
@@ -12,4 +9,3 @@ const NotificationPage: React.FC<Props> = (props) => {
   );
 }
 
-export default NotificationPage;

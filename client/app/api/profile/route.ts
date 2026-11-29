@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
         message: "Unable to connect to profile service",
       },
       {
-        status: 502,
+        status: 500,
       }
     );
   }
@@ -68,7 +68,7 @@ export async function PATCH(req: NextRequest) {
         message: "Unable to connect to profile service"
       },
       {
-        status: 502
+        status: 500
       }
     );
   }

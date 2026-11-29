@@ -28,10 +28,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Unable to connect to profile service",
+        message: "Unable to retrieve profile",
       },
       {
-        status: 502,
+        status: 500,
       }
     );
   }

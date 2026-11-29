@@ -38,7 +38,7 @@ export async function GET(
         message: "Unable to connect to profile service"
       },
       {
-        status: 502
+        status: 500
       }
     );
   }
