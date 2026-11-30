@@ -1,9 +1,10 @@
 
-import React from 'react'
+import React from 'react';
+import EditProfilePage from '@/features/profile/components/edit/EditProfilePage'
 
 const ProfileEditPage = () => {
   return (
-    <div>ProfileEditPage</div>
+    <EditProfilePage />
   )
 }
 

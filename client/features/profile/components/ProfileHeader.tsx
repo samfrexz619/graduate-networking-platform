@@ -61,7 +61,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = (props) => {
 
         {/* Edit button */}
         <Link
-          href="/dashboard/profile/edit"
+          href="/profile/edit"
           className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md bg-primary text-white px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
         >
           <span aria-hidden="true">✎</span>
