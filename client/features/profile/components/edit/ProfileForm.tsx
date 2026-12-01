@@ -8,6 +8,7 @@ import BasicInformationForm from './BasicInformationForm';
 import { FieldGroup, FieldSet } from '@/components/ui/field';
 import AboutForm from './AboutForm';
 import EducationForm from './EducationForm';
+import ExperienceForm from './ExperienceForm';
 
 
 
@@ -40,6 +41,7 @@ const ProfileForm: React.FC<ProfileFormProps> = (props) => {
             <BasicInformationForm />
             <AboutForm />
             <EducationForm />
+            <ExperienceForm />
           </FieldSet>
         </FieldGroup>
       </form>
