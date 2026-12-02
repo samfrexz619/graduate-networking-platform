@@ -9,6 +9,8 @@ import { FieldGroup, FieldSet } from '@/components/ui/field';
 import AboutForm from './AboutForm';
 import EducationForm from './EducationForm';
 import ExperienceForm from './ExperienceForm';
+import SkillsForm from './SkillsForm';
+import InterestsForm from './InterestsForm';
 
 
 
@@ -42,6 +44,8 @@ const ProfileForm: React.FC<ProfileFormProps> = (props) => {
             <AboutForm />
             <EducationForm />
             <ExperienceForm />
+            <SkillsForm />
+            <InterestsForm />
           </FieldSet>
         </FieldGroup>
       </form>

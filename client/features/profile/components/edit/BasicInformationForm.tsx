@@ -44,7 +44,7 @@ const BasicInformationForm: React.FC = () => {
           <FieldLabel htmlFor='Location'>
             Location
           </FieldLabel>
-          {/* <Textarea placeholder="e.g. MSc Software Engineering Student | Aspiring Frontend Engineer" /> */}
+
           <CustomInput
             {...register("location")}
             inputId='Location'
