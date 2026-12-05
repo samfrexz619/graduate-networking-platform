@@ -45,7 +45,7 @@ export async function PATCH(req: NextRequest) {
     const body = await req.json();
 
     const backendResponse = await fetch(`${BACKEND_API_URL}/api/v1/profile`, {
-      method: "POST",
+      method: "PATCH",
       headers: {
         "Content-Type": "application/json",
         ...(cookie && { Cookie: cookie })

@@ -60,11 +60,18 @@ export function profileToFormValues(profile?: IProfile | null): ProfileFormValue
       skills: experience.skills ?? [],
     })),
 
+    //     careerGoals: (profile.careerGoals ?? []).map((goal) => ({
+    //   targetRole: goal.targetRole ?? "",
+    //   description: goal.description ?? "",
+    //   preferredLocations: (goal.preferredLocations ?? []).join(", "),
+    //   preferredIndustries: (goal.preferredIndustries ?? []).join(", "),
+    // })),
+
     careerGoals: (profile.careerGoals ?? []).map((goal) => ({
       targetRole: goal.targetRole ?? "",
       description: goal.description ?? "",
-      preferredLocations: goal.preferredLocations ?? [],
-      preferredIndustries: goal.preferredIndustries ?? [],
+      preferredLocations: (goal.preferredLocations ?? []).join(", "),
+      preferredIndustries: (goal.preferredIndustries ?? []).join(", "),
     })),
 
     linkedinUrl: profile.linkedinUrl ?? "",

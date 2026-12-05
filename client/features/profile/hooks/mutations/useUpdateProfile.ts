@@ -10,7 +10,9 @@ export function useUpdateProfile() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: Partial<IProfile>) => updateProfile(payload),
+    mutationFn: (payload: Partial<IProfile>) => {
+      return updateProfile(payload)
+    },
 
     onSuccess: (res) => {
       // Replace cached profile with the updated profile

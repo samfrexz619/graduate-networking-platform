@@ -28,6 +28,7 @@ interface ICareerGoal {
 }
 
 export interface IProfile {
+  _id: string;
   userId: string;
 
   headline?: string;

@@ -69,15 +69,7 @@ const CareerGoalsForm: React.FC = () => {
                 <CustomInput
                   {...register(
                     `careerGoals.${index}.preferredLocations`,
-                    {
-                      setValueAs: (value) =>
-                        typeof value === "string"
-                          ? value
-                            .split(",")
-                            .map((item: string) => item.trim())
-                            .filter(Boolean)
-                          : value,
-                    }
+
                   )}
                   inputId='preferredLocations'
                   autoComplete='off'
@@ -93,15 +85,7 @@ const CareerGoalsForm: React.FC = () => {
                 <CustomInput
                   {...register(
                     `careerGoals.${index}.preferredIndustries`,
-                    {
-                      setValueAs: (value) =>
-                        typeof value === "string"
-                          ? value
-                            .split(",")
-                            .map((item: string) => item.trim())
-                            .filter(Boolean)
-                          : value,
-                    }
+
                   )}
                   inputId='preferredIndustries'
                   autoComplete='off'
@@ -119,8 +103,8 @@ const CareerGoalsForm: React.FC = () => {
             append({
               targetRole: "",
               description: "",
-              preferredLocations: [],
-              preferredIndustries: [],
+              preferredLocations: "",
+              preferredIndustries: "",
             })
           }
           className="inline-flex rounded-md border px-4 py-2 text-sm font-medium hover:bg-accent"

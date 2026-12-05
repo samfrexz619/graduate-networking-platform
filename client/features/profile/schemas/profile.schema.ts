@@ -22,11 +22,31 @@ const experienceSchema = z.object({
   skills: z.array(z.string()),
 });
 
+// const careerGoalSchema = z.object({
+//   targetRole: z.string().min(1, "Target role is required"),
+//   description: z.string().optional(),
+//   preferredLocations: z.preprocess(
+//     (value) =>
+//       typeof value === "string"
+//         ? value.split(",").map((item) => item.trim()).filter(Boolean)
+//         : value,
+//     z.array(z.string())
+//   ),
+//   preferredIndustries: z.preprocess(
+//     (value) =>
+//       typeof value === "string"
+//         ? value.split(",").map((item) => item.trim()).filter(Boolean)
+//         : value,
+//     z.array(z.string())
+//   ),
+// });
+
+
 const careerGoalSchema = z.object({
   targetRole: z.string().min(1, "Target role is required"),
   description: z.string().optional(),
-  preferredLocations: z.array(z.string()),
-  preferredIndustries: z.array(z.string()),
+  preferredLocations: z.string(),
+  preferredIndustries: z.string(),
 });
 
 export const profileSchema = z.object({
