@@ -8,7 +8,6 @@ import { calculateProfileCompletion } from "../utils/profileCompletion.js";
 
 
 export const createProfile = async (req: AuthRequest, res: Response): Promise<void> => {
-
   try {
     // check to ensure token exists & only authenticated user can create profile
     const userId = req.userId;

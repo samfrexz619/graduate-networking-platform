@@ -6,6 +6,7 @@ import { User } from "../models/User.js";
 import { Connection } from "../models/Connection.js";
 import type { PopulatedUser } from "../types/connection.types.js";
 import { Notification } from "../models/Notification.js";
+import { createNotification } from "../services/notification.service.js";
 
 
 
@@ -95,12 +96,12 @@ export const sendConnectionRequest = async (req: AuthRequest, res: Response) => 
 
       await existingConnection.save();
 
-      await Notification.create({
+      await createNotification({
         recipientId: existingConnection.senderId,
         actorId: req.userId,
         type: "connection_accepted",
         connectionId: existingConnection._id,
-        read: false
+        // read: false
       });
 
       res.status(200).json({
@@ -120,12 +121,12 @@ export const sendConnectionRequest = async (req: AuthRequest, res: Response) => 
       await existingConnection.save();
 
       // Create notification for the receiver
-      await Notification.create({
+      await createNotification({
         recipientId: targetUserId,
         actorId: req.userId,
         type: "connection_request",
         connectionId: existingConnection._id,
-        read: false
+        // read: false
       });
 
       res.status(200).json({
@@ -145,12 +146,12 @@ export const sendConnectionRequest = async (req: AuthRequest, res: Response) => 
       await existingConnection.save();
 
       // Create notification for the receiver
-      await Notification.create({
+      await createNotification({
         recipientId: targetUserId,
         actorId: req.userId,
         type: "connection_request",
         connectionId: existingConnection._id,
-        read: false
+        // read: false
       });
 
       res.status(200).json({
@@ -167,12 +168,12 @@ export const sendConnectionRequest = async (req: AuthRequest, res: Response) => 
     });
 
     // Create notification for the receiver
-    await Notification.create({
+    await createNotification({
       recipientId: targetUserId,
       actorId: req.userId,
       type: "connection_request",
       connectionId: connection._id,
-      read: false
+      // read: false
     });
 
     res.status(201).json({
@@ -347,12 +348,12 @@ export const acceptConnectionRequest = async (req: AuthRequest, res: Response) =
 
     await connection.save();
 
-    await Notification.create({
+    await createNotification({
       recipientId: connection.senderId,
       actorId: req.userId,
       type: "connection_accepted",
       connectionId: connection._id,
-      read: false
+      // read: false
     });
 
     res.status(200).json({

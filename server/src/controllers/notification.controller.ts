@@ -18,12 +18,54 @@ export const getNotifications = async (req: AuthRequest, res: Response) => {
       return;
     }
 
-    const notifications = await Notification.find({
-      recipientId: req.userId
-    }).populate<{ actorId: PopulatedUser | null }>(
-      "actorId", "firstName lastName"
-    ).sort({ createdAt: -1 });
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(
+      50,
+      Math.max(1, Number(req.query.limit) || 10)
+    );
+    const category = req.query.category as string | undefined;
 
+    const validCategories = [
+      "connections",
+      "career",
+      "events",
+      "account",
+    ];
+
+    if (category && category !== "all" && !validCategories.includes(category)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid notification category"
+      });
+      return;
+    }
+
+    // 2. Build the recipient-scoped query
+    const filter: Record<string, unknown> = {
+      recipientId: req.userId
+    }
+
+    if (category && category !== "all") {
+      filter.category = category;
+    }
+
+    // 3. Calculate pagination
+    const skip = (page - 1) * limit;
+
+    // 4. Fetch notifications and total count concurrently
+    const [notifications, totalNotifications] = await Promise.all([
+      Notification.find(filter)
+        .populate<{ actorId: PopulatedUser | null }>(
+          "actorId", "firstName lastName"
+        )
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit),
+
+      Notification.countDocuments(filter)
+    ])
+
+    // 5. Retrieve actor profiles
     const actorIds = [
       ...new Set(
         notifications
@@ -44,26 +86,19 @@ export const getNotifications = async (req: AuthRequest, res: Response) => {
       ])
     );
 
+    // 6. Format notifications
     const formattedNotifications = notifications.map(notification => {
       const actor = notification.actorId;
 
-      // if (!actor) {
-      //   return {
-      //     _id: notification._id,
-      //     type: notification.type,
-      //     actor: null,
-      //     connectionId: notification.connectionId,
-      //     read: notification.read,
-      //     createdAt: notification.createdAt,
-      //   };
-      // }
-
       const actorId = actor?._id;
-      const profile = actorId ? profileMap.get(actorId.toString()) : undefined;
+      const profile = actorId
+        ? profileMap.get(actorId.toString())
+        : undefined;
 
       return {
         _id: notification._id,
         type: notification.type,
+        category: notification.category,
         actor: actor
           ? {
             _id: actor._id,
@@ -79,9 +114,20 @@ export const getNotifications = async (req: AuthRequest, res: Response) => {
       };
     });
 
+    // 7. Return notifications and pagination metadata
+    const totalPages = Math.ceil(totalNotifications / limit);
+
     res.status(200).json({
       success: true,
-      data: formattedNotifications
+      data: formattedNotifications,
+      pagination: {
+        currentPage: page,
+        limit,
+        totalNotifications,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPreviousPage: page > 1,
+      }
     });
 
   } catch (error) {
