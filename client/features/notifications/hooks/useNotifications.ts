@@ -227,14 +227,3 @@ export function useMarkAllNotificationsAsRead() {
 }
 
 
-/**
- * components/
-    │   ├── NotificationsPage.tsx
-    │   ├── NotificationsHeader.tsx
-    │   ├── NotificationTabs.tsx
-    │   ├── NotificationList.tsx
-    │   ├── NotificationItem.tsx
-    │   ├── NotificationEmptyState.tsx
-    │   ├── NotificationPagination.tsx
-    │   └── NotificationPreferences.tsx
- */
