@@ -18,7 +18,7 @@ const httpServer = createServer(app);
 
 const io = new Server(httpServer, {
   cors: {
-    origin: "http://localhost:5173", //assuming this is the frontend link
+    origin: env.CLIENT_URL, //assuming this is the frontend link
     credentials: true
   }
 });
@@ -105,6 +105,36 @@ io.on("connection", (socket) => {
       });
     }
   });
+
+
+  authenticatedSocket.on("leave_conversation", async (conversationId: string) => {
+    try {
+      if (!mongoose.Types.ObjectId.isValid(conversationId)) {
+        return;
+      }
+
+      const conversation = await Conversation.findById(conversationId);
+
+      if (
+        !conversation ||
+        !conversation.participants.some(
+          (participant) =>
+            participant.toString() === authenticatedSocket.userId
+        )
+      ) {
+        return;
+      }
+
+      await authenticatedSocket.leave(conversationId);
+
+      console.log(
+        `User ${authenticatedSocket.userId} left conversation ${conversationId}`
+      );
+    } catch (error) {
+      console.error("Leave conversation error:", error);
+    }
+  });
+
 
 
   authenticatedSocket.on("disconnect", () => {

@@ -3,7 +3,6 @@ import type { Response } from "express";
 import type { AuthRequest } from "../types/auth.types.js";
 import { Message } from "../models/Message.js";
 import { Conversation } from "../models/Conversation.js";
-import app from "../app.js";
 
 
 
@@ -322,7 +321,7 @@ export const readMessages = async (req: AuthRequest, res: Response) => {
       }
     );
 
-    const io = app.locals.io;
+    const io = req.app.locals.io;
 
     if (result.modifiedCount > 0) {
       io.to(conversationId).emit("message_read", {
