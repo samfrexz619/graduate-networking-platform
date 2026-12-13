@@ -13,6 +13,7 @@ export interface Conversation {
   lastMessage: string | null;
   lastMessageAt: string | null;
   createdAt: string;
+  unreadCount: number;
 }
 
 export interface Message {

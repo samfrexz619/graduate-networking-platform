@@ -20,7 +20,7 @@ const ConversationItem: React.FC<ConversationItemProps> = (props) => {
 
   const { conversation, isActive, onClick } = props;
 
-  const { user, lastMessage, lastMessageAt } = conversation;
+  const { user, lastMessage, lastMessageAt, unreadCount } = conversation;
   const fullName = `${user.firstName} ${user.lastName}`;
 
   return (
@@ -46,18 +46,38 @@ const ConversationItem: React.FC<ConversationItemProps> = (props) => {
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <p className="truncate text-sm font-semibold">
+          <p
+            className={cn(
+              "truncate text-sm",
+              unreadCount > 0 ? "font-bold text-foreground" : "font-semibold"
+            )}
+          >
             {fullName}
           </p>
+          {/* <p className="truncate text-sm font-semibold">
+            {fullName}
+          </p> */}
 
           <span className="shrink-0 text-xs text-muted-foreground">
             {formatConversationTime(lastMessageAt)}
           </span>
         </div>
 
-        <p className="mt-1 truncate text-xs text-muted-foreground">
-          {lastMessage || user.headline || "Start a conversation"}
-        </p>
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <p className={cn(
+            "min-w-0 truncate text-xs",
+            unreadCount > 0
+              ? "font-medium text-foreground"
+              : "text-muted-foreground"
+          )}>
+            {lastMessage || user.headline || "Start a conversation"}
+          </p>
+          {unreadCount > 0 && (
+            <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold text-white">
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          )}
+        </div>
       </div>
     </button>
   )
