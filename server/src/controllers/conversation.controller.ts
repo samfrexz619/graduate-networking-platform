@@ -6,6 +6,7 @@ import { User } from "../models/User.js";
 import { Connection } from "../models/Connection.js";
 import type { PopulatedUser } from "../types/connection.types.js";
 import { Profile } from "../models/Profile.js";
+import { Message } from "../models/Message.js";
 
 
 
@@ -148,6 +149,33 @@ export const getConversations = async (req: AuthRequest, res: Response) => {
       ])
     );
 
+    const unreadMessages = await Message.aggregate([
+      {
+        $match: {
+          conversationId: {
+            $in: conversations.map(conversation => conversation._id),
+          },
+          senderId: {
+            $ne: new mongoose.Types.ObjectId(req.userId),
+          },
+          readAt: null
+        },
+      },
+      {
+        $group: {
+          _id: "$conversationId",
+          unreadCount: { $sum: 1 },
+        }
+      }
+    ]);
+
+    const unreadCountMap = new Map(
+      unreadMessages.map(item => [
+        item._id.toString(),
+        item.unreadCount
+      ])
+    )
+
     const formattedConversations = conversations
       .map(conversation => {
         const otherUser = conversation.participants.find(
@@ -173,6 +201,7 @@ export const getConversations = async (req: AuthRequest, res: Response) => {
           },
           lastMessage: conversation.lastMessage ?? null,
           lastMessageAt: conversation.lastMessageAt ?? null,
+          unreadCount: unreadCountMap.get(conversation._id.toString()) ?? 0,
           createdAt: conversation.createdAt
         }
       }).filter(Boolean);
