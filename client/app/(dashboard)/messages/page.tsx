@@ -1,13 +1,8 @@
-import React from 'react';
+import MessagesPage from '@/features/messages/components/MessagesPage';
 
-interface Props {
-
-}
 
 export default function MessageRoute() {
   return (
-    <section>
-      messages
-    </section>
+    <MessagesPage />
   )
 }
