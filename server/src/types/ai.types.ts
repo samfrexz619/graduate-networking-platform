@@ -68,3 +68,9 @@ export interface AIProvider {
     context: CareerContext
   ): Promise<CareerRecommendations>;
 }
+
+export interface CareerRecommendationResponse {
+  recommendations: CareerRecommendations;
+  cached: boolean;
+  generatedAt: Date;
+}

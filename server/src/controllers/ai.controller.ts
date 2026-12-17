@@ -38,3 +38,37 @@ export const generateCareerRecommendations = async (req: AuthRequest, res: Respo
     });
   }
 }
+
+export const getLatestCareerRecommendations = async (req: AuthRequest, res: Response) => {
+  try {
+    if (!req.userId) {
+      res.status(401).json({
+        success: false,
+        message: "Unauthorized"
+      });
+      return;
+    }
+
+    const result = await careerService.getLatestRecommendations(req.userId);
+
+    if (!result) {
+      res.status(404).json({
+        success: false,
+        message: "No career recommendations found."
+      });
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      data: result
+    });
+  } catch (error) {
+    console.error("Get career recommendations error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to retrieve career recommendations.",
+    });
+  }
+}
