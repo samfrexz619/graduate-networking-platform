@@ -10,7 +10,7 @@ async function testCareerRecommendations() {
   try {
     await mongoose.connect(env.MONGODB_URI);
 
-    const userId = "";
+    const userId = "6aff122eda7e2c5365036ae3";
     console.log("Retrieving career context...");
 
     const context = await getCareerContext(userId);
