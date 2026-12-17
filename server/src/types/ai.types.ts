@@ -32,19 +32,35 @@ export interface CareerContext {
   }[];
 }
 
-export interface CareerPathRecommendation {
-  title: string;
-  description: string;
-  reason: string;
+// export interface CareerPathRecommendation {
+//   title: string;
+//   description: string;
+//   reason: string;
+//   matchingSkills: string[];
+//   skillsToDevelop: string[];
+//   suggestedOpportunityTypes: string[];
+// }
+
+// export interface CareerRecommendations {
+//   careerSummary: string;
+//   careerPaths: CareerPathRecommendation[];
+//   recommendedNextSteps: string[];
+// }
+
+export interface CareerGoalRecommendation {
+  targetRole: string;
+  suitability: "strong" | "moderate" | "developing";
+  assessment: string;
   matchingSkills: string[];
   skillsToDevelop: string[];
   suggestedOpportunityTypes: string[];
+  recommendedNextSteps: string[];
 }
 
 export interface CareerRecommendations {
   careerSummary: string;
-  careerPaths: CareerPathRecommendation[];
-  recommendedNextSteps: string[];
+  goalRecommendations: CareerGoalRecommendation[];
+  overallRecommendations: string[];
 }
 
 export interface AIProvider {

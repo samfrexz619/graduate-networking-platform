@@ -9,7 +9,7 @@ async function testCareerContext() {
   try {
     await mongoose.connect(env.MONGODB_URI);
 
-    const userId = "6aff122eda7e2c5365036ae3";
+    const userId = "";
 
     const context = await getCareerContext(userId);
 
