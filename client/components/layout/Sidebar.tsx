@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, LayoutDashboardIcon, MessageSquareText, Settings, User, UsersRoundCollaboration, LogOutIcon } from 'lucide-react';
+import { Bell, LayoutDashboardIcon, MessageSquareText, Settings, User, UsersRoundCollaboration, LogOutIcon, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -28,6 +28,11 @@ const Sidebar: React.FC<Props> = (props) => {
       routeName: "Dashboard",
       routePath: "/dashboard",
       icon: <LayoutDashboardIcon size={18} />
+    },
+    {
+      routeName: "Recommendations",
+      routePath: "/career/recommendations",
+      icon: <Sparkles size={18} />
     },
     {
       routeName: "My Profile",
@@ -92,7 +97,7 @@ const Sidebar: React.FC<Props> = (props) => {
               <li key={item.routeName} className={cn('py-3 hover:bg-main px-4 rounded-md', pathname === item.routePath ? 'bg-main text-primary font-semibold' : 'font-medium')}>
                 <Link href={item.routePath} className='w-full h-full flex items-center gap-2'>
                   {item.icon}
-                  <span>{item.routeName}</span>
+                  <span className='text-14 text-wrap'>{item.routeName}</span>
                 </Link>
               </li>
             ))
