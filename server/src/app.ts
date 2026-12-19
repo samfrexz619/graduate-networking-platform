@@ -8,6 +8,7 @@ import conversationRoutes from "./routes/conversation.routes.js";
 import messageRoutes from "./routes/message.routes.js";
 import devRoutes from "./routes/dev.routes.js";
 import aiRoutes from "./routes/ai.routes.js";
+import opportunityRoutes from "./routes/opportunity.routes.js";
 
 
 
@@ -23,6 +24,7 @@ app.use("/api/v1/notifications", notificationRoutes);
 app.use("/api/v1/conversations", conversationRoutes);
 app.use("/api/v1/messages", messageRoutes);
 app.use("/api/v1/ai", aiRoutes);
+app.use("/api/v1/opportunities", opportunityRoutes);
 if (process.env.NODE_ENV !== "production") {
   app.use("/api/v1/dev", devRoutes);
 }

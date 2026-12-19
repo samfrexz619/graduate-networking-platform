@@ -13,29 +13,37 @@ const seedUsers = async () => {
 
     await User.create([
       {
-        firstName: "barney",
-        lastName: "Brown",
-        email: "barney@test.com",
+        firstName: "lenny",
+        lastName: "salam",
+        email: "salam@test.com",
         password,
         isVerified: true,
-        role: UserRole.STUDENT
+        role: UserRole.RECRUITER
       },
-      {
-        firstName: "bob",
-        lastName: "Wilson",
-        email: "bob@test.com",
-        password,
-        isVerified: true,
-        role: UserRole.STUDENT
-      },
-      {
-        firstName: "whyte",
-        lastName: "bobby",
-        email: "whyte@test.com",
-        password,
-        isVerified: true,
-        role: UserRole.STUDENT
-      },
+      // {
+      //   firstName: "trevor",
+      //   lastName: "zayn",
+      //   email: "zayn@test.com",
+      //   password,
+      //   isVerified: true,
+      //   role: UserRole.RECRUITER
+      // },
+      // {
+      //   firstName: "bob",
+      //   lastName: "Wilson",
+      //   email: "bob@test.com",
+      //   password,
+      //   isVerified: true,
+      //   role: UserRole.STUDENT
+      // },
+      // {
+      //   firstName: "whyte",
+      //   lastName: "bobby",
+      //   email: "whyte@test.com",
+      //   password,
+      //   isVerified: true,
+      //   role: UserRole.STUDENT
+      // },
     ]);
     console.log("Seeded users");
   } catch (error) {
