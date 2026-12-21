@@ -33,43 +33,6 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate }) => {
     ? navigationConfig[user.role as UserRole]
     : [];
 
-  // const navLinks = [
-  //   {
-  //     routeName: "Dashboard",
-  //     routePath: "/dashboard",
-  //     icon: <LayoutDashboardIcon size={18} />
-  //   },
-  //   {
-  //     routeName: "Recommendations",
-  //     routePath: "/career/recommendations",
-  //     icon: <Sparkles size={18} />
-  //   },
-  //   {
-  //     routeName: "My Profile",
-  //     routePath: "/profile",
-  //     icon: <User size={18} />
-  //   },
-  //   {
-  //     routeName: "Messages",
-  //     routePath: "/messages",
-  //     icon: <MessageSquareText size={18} />
-  //   },
-  //   {
-  //     routeName: "Network",
-  //     routePath: "/network",
-  //     icon: <UsersRoundCollaboration size={18} />
-  //   },
-  //   {
-  //     routeName: "Notifications",
-  //     routePath: "/notifications",
-  //     icon: <Bell size={18} />
-  //   },
-  //   {
-  //     routeName: "Settings",
-  //     routePath: "/settings",
-  //     icon: <Settings size={18} />
-  //   },
-  // ];
 
   const handleLogout = async () => {
     try {
@@ -135,18 +98,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onNavigate }) => {
             );
           })}
         </ul>
-        {/* <ul className='space-y-3'>
-          {
-            navLinks.map(item => (
-              <li key={item.routeName} className={cn('py-3 hover:bg-main px-4 rounded-md', pathname === item.routePath ? 'bg-main text-primary font-semibold' : 'font-medium')}>
-                <Link href={item.routePath} className='w-full h-full flex items-center gap-2'>
-                  {item.icon}
-                  <span className='text-14 text-wrap'>{item.routeName}</span>
-                </Link>
-              </li>
-            ))
-          }
-        </ul> */}
+
       </nav>
       <button onClick={handleLogout} className='flex justify-start pb-2 gap-3 items-center font-semibold cursor-pointer'>
         <LogOutIcon size={20} />

@@ -3,12 +3,17 @@ import { NextRequest, NextResponse } from "next/server";
 
 const protectedRoutes = [
   "/dashboard",
+  "/student",
+  "/graduate",
+  "/mentor",
+  "/recruiter",
+  "/opportunities",
   "/profile",
   "/connections",
   "/messages",
   "/notifications",
   "/settings",
-  "/network"
+  "/network",
 ];
 
 const authRoutes = [
@@ -45,6 +50,11 @@ export function proxy(req: NextRequest) {
 export const config = {
   matcher: [
     "/dashboard/:path*",
+    "/student/:path*",
+    "/graduate/:path*",
+    "/mentor/:path*",
+    "/recruiter/:path*",
+    "/opportunities/:path*",
     "/profile/:path*",
     "/connections/:path*",
     "/messages/:path*",

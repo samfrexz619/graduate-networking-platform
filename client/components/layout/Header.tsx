@@ -106,18 +106,7 @@ const Header: React.FC = () => {
         </div>
       )}
     </>
-    // <header className='w-full bg-white h-20 border-b border-border px-8 flex justify-between items-center'>
-    //   <div>
 
-    //   </div>
-    //   <div className='flex items-center gap-2'>
-    //     <Bell color='#64748B' />
-    //     <Avatar className="bg-primary text-white grid place-items-center">
-
-    //       <AvatarFallback> {initials}</AvatarFallback>
-    //     </Avatar>
-    //   </div>
-    // </header>
   );
 }
 
