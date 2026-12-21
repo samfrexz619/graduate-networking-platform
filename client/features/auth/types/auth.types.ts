@@ -1,12 +1,14 @@
 import { RegisterFormData } from "@/features/auth/schemas/auth.schema";
 
 
+export type UserRole = | "student" | "recruiter" | "graduate" | "mentor";
+
 interface LoginData {
   id: string;
   firstName: string;
   lastName: string;
   email: string;
-  role: string;
+  role: UserRole;
 }
 
 export interface LoginRequest {
@@ -67,7 +69,7 @@ interface CurrentUser {
   firstName: string;
   lastName: string;
   email: string;
-  role: string;
+  role: UserRole;
   profileCompleted: boolean;
   isVerified: boolean;
   profilePicture?: string;
@@ -78,3 +80,19 @@ export interface GetCurrentUserResponse {
   message: string;
   data: CurrentUser;
 }
+
+/**
+ * 
+ * app/(dashboard)/
+├── layout.tsx
+├── dashboard/
+│   └── page.tsx
+├── student/
+│   └── page.tsx
+├── graduate/
+│   └── page.tsx
+├── mentor/
+│   └── page.tsx
+└── recruiter/
+    └── page.tsx
+ */
