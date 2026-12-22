@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useMyOpportunities } from "@/features/opportunities/hooks/useOpportunities";
 import DashboardSectionCard from "@/features/dashboard/components/DashboardSectionCard";
+import DeleteOpportunityDialog from "./DeleteOpportunityDialog";
 
 export default function RecruiterOpportunitiesManage() {
   const {
@@ -14,6 +16,12 @@ export default function RecruiterOpportunitiesManage() {
   } = useMyOpportunities();
 
   const opportunities = data?.data ?? [];
+
+  const [selectedOpportunity, setSelectedOpportunity] =
+    useState<{
+      id: string;
+      title: string;
+    } | null>(null);
 
   return (
     <section className="w-full max-w-285 space-y-6 p-8">
@@ -111,12 +119,34 @@ export default function RecruiterOpportunitiesManage() {
                   >
                     Edit
                   </Link>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedOpportunity({
+                        id: opportunity._id,
+                        title: opportunity.title,
+                      })
+                    }
+                    className="text-sm font-semibold text-error hover:underline"
+                  >
+                    Delete
+                  </button>
                 </div>
               </div>
             ))}
           </div>
         )}
       </DashboardSectionCard>
+      {selectedOpportunity && (
+        <DeleteOpportunityDialog
+          opportunityId={selectedOpportunity.id}
+          opportunityTitle={selectedOpportunity.title}
+          open={!!selectedOpportunity}
+          onOpenChange={(open) => {
+            if (!open) setSelectedOpportunity(null);
+          }}
+        />
+      )}
     </section>
   );
 }
