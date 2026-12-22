@@ -155,7 +155,7 @@ export const navigationConfig: Record<UserRole, NavigationItem[]> = {
     },
     {
       label: "My Opportunities",
-      href: "/recruiter/opportunities",
+      href: "/opportunities/manage",
       icon: BriefcaseBusiness,
     },
     {
