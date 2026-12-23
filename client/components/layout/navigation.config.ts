@@ -35,7 +35,7 @@ export const navigationConfig: Record<UserRole, NavigationItem[]> = {
       icon: BriefcaseBusiness,
     },
     {
-      label: "Career Recommendations",
+      label: "Career",
       href: "/career/recommendations",
       icon: Sparkles,
     },
