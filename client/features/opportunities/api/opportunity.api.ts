@@ -5,6 +5,7 @@ import type {
   UpdateOpportunityInput,
   OpportunityListResponse,
   SingleOpportunityResponse,
+  OpportunityFilters,
 } from "../types/opportunity.types";
 
 export async function getMyOpportunities(): Promise<OpportunityListResponse> {
@@ -36,4 +37,25 @@ export async function deleteOpportunity(opportunityId: string): Promise<{ succes
   return apiRequest(`/opportunities/${opportunityId}`, {
     method: "DELETE"
   });
+}
+
+export async function getPublishedOpportunities(
+  filters: OpportunityFilters = {}
+): Promise<OpportunityListResponse> {
+  const params = new URLSearchParams();
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== "") {
+      params.set(key, String(value));
+    };
+  });
+
+  const query = params.toString();
+
+  return apiRequest<OpportunityListResponse>(
+    `/opportunities/${query ? `?${query}` : ""}`,
+    {
+      method: "GET"
+    }
+  )
 }
