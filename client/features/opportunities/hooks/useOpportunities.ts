@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createOpportunity, deleteOpportunity, getMyOpportunities, getPublishedOpportunities, updateOpportunity } from "../api/opportunity.api";
+import { createOpportunity, deleteOpportunity, getMyOpportunities, getOpportunityById, getPublishedOpportunities, updateOpportunity } from "../api/opportunity.api";
 import { opportunityKeys } from "./opportunity.keys";
 import { OpportunityFilters, OpportunityListResponse } from "../types/opportunity.types";
 
@@ -77,5 +77,23 @@ export function usePublishedOpportunities(
     queryKey: opportunityKeys.published(filters),
     queryFn: () => getPublishedOpportunities(filters),
     staleTime: 5 * 60 * 1000,
+  })
+};
+
+export function useOpportunity(id: string) {
+  return useQuery({
+    queryKey: opportunityKeys.detail(id),
+    queryFn: () => getOpportunityById(id),
+    enabled: Boolean(id),
+    retry: (failureCount, error) => {
+      if (
+        error instanceof Error &&
+        "status" in error &&
+        (error.status === 401 || error.status === 404)
+      ) {
+        return false;
+      }
+      return failureCount < 2;
+    }
   })
 }

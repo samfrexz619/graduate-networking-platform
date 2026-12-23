@@ -59,3 +59,7 @@ export async function getPublishedOpportunities(
     }
   )
 }
+
+export async function getOpportunityById(id: string): Promise<SingleOpportunityResponse> {
+  return apiRequest<SingleOpportunityResponse>(`/opportunities/${id}`)
+}

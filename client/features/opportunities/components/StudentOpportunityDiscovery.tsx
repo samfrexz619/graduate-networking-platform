@@ -231,7 +231,7 @@ const StudentOpportunityDiscovery = () => {
 
               <div className="mt-5 flex justify-end">
                 <Link
-                  href={`/dashboard/opportunities/${opportunity._id}`}
+                  href={`/opportunities/${opportunity._id}`}
                   className="text-sm font-medium text-primary hover:underline"
                 >
                   View opportunity

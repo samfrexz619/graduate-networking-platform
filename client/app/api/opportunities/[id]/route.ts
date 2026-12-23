@@ -92,3 +92,38 @@ export async function DELETE(req: NextRequest, { params }: RouteContext) {
     );
   }
 }
+
+export async function GET(req: NextRequest, { params }: RouteContext) {
+  try {
+    const { id } = await params;
+
+    const cookie = req.headers.get("cookie");
+
+    if (!cookie) {
+      return NextResponse.json(
+        { success: false, message: "Unauthorized" },
+        { status: 401 }
+      );
+    }
+
+    const backendResponse = await fetch(`${BACKEND_API_URL}/api/v1/opportunities/${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        ...(cookie && { Cookie: cookie })
+      },
+      cache: "no-store",
+    });
+
+    const data = await backendResponse.json();
+
+    return NextResponse.json(data, {
+      status: backendResponse.status
+    });
+  } catch (error) {
+    return NextResponse.json(
+      { success: false, message: "Unable to retrieve opportunity." },
+      { status: 500 }
+    );
+  }
+}

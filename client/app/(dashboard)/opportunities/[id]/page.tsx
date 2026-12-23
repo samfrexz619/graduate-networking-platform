@@ -1,11 +1,17 @@
+import StudentOpportunityDetails from '@/features/opportunities/components/StudentOpportunityDetails';
 import React from 'react';
 
-const OpportunityIdRoute = () => {
-  return (
-    <div>
 
-    </div>
-  );
+interface OpportunityDetailsPageProps {
+  params: Promise<{
+    id: string;
+  }>;
 }
 
-export default OpportunityIdRoute;
+const OpportunityDetailsPage: React.FC<OpportunityDetailsPageProps> = async ({ params }) => {
+
+  const { id } = await params;
+  return <StudentOpportunityDetails opportunityId={id} />;
+}
+
+export default OpportunityDetailsPage;
