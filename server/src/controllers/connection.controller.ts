@@ -2,7 +2,7 @@ import { type Response } from "express";
 import mongoose from "mongoose";
 import type { AuthRequest } from "../types/auth.types.js";
 import { Profile } from './../models/Profile.js';
-import { User } from "../models/User.js";
+import { User, UserRole } from "../models/User.js";
 import { Connection } from "../models/Connection.js";
 import type { PopulatedUser } from "../types/connection.types.js";
 import { Notification } from "../models/Notification.js";
@@ -615,6 +615,226 @@ export const getConnections = async (req: AuthRequest, res: Response) => {
     })
   }
 };
+
+export const discoverPeople = async (req: AuthRequest, res: Response) => {
+  try {
+    if (!req.userId) {
+      res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
+      return;
+    }
+
+    const search =
+      typeof req.query.search === "string"
+        ? req.query.search.trim()
+        : "";
+
+    const role =
+      typeof req.query.role === "string"
+        ? req.query.role
+        : "";
+
+    const location =
+      typeof req.query.location === "string"
+        ? req.query.location.trim()
+        : "";
+
+    const page = Math.max(
+      1,
+      Number.parseInt(String(req.query.page ?? "1"), 10) || 1
+    );
+
+    const limit = Math.min(
+      50,
+      Math.max(
+        1,
+        Number.parseInt(String(req.query.limit ?? "10"), 10) || 10
+      )
+    );
+
+    const allowedRoles = [
+      UserRole.STUDENT,
+      UserRole.GRADUATE,
+      UserRole.MENTOR,
+    ];
+
+    if (role && !allowedRoles.includes(role as UserRole)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid role filter",
+      });
+      return;
+    }
+
+    const escapeRegex = (value: string) =>
+      value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const searchRegex = search
+      ? new RegExp(escapeRegex(search), "i")
+      : null;
+
+    const locationRegex = location
+      ? new RegExp(escapeRegex(location), "i")
+      : null;
+
+    const userFilter: Record<string, unknown> = {
+      _id: { $ne: req.userId },
+      isVerified: true,
+      role: role ? role : { $in: allowedRoles },
+    };
+
+    const profileFilter: Record<string, unknown> = {
+      isPublic: true,
+      ...(locationRegex && { location: locationRegex }),
+    };
+
+    if (searchRegex) {
+      const [matchingUsers, matchingProfiles] = await Promise.all([
+        User.distinct("_id", {
+          ...userFilter,
+          $or: [
+            { firstName: searchRegex },
+            { lastName: searchRegex },
+          ],
+        }),
+
+        Profile.distinct("userId", {
+          ...profileFilter,
+          $or: [
+            { headline: searchRegex },
+            { skills: searchRegex },
+          ],
+        }),
+      ]);
+
+      const matchingIds = [
+        ...new Set([
+          ...matchingUsers.map(String),
+          ...matchingProfiles.map(String),
+        ]),
+      ];
+
+      userFilter._id = {
+        $ne: req.userId,
+        $in: matchingIds,
+      };
+    }
+
+    const eligibleUsers = await User.distinct("_id", userFilter);
+
+    const finalProfileFilter = {
+      ...profileFilter,
+      userId: { $in: eligibleUsers },
+    };
+
+    const [total, profiles] = await Promise.all([
+      Profile.countDocuments(finalProfileFilter),
+
+      Profile.find(finalProfileFilter)
+        .select(
+          "userId headline bio skills interests location profilePicture careerGoals experience"
+        )
+        .populate("userId", "firstName lastName role")
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit),
+    ]);
+
+    const discoveredUserIds = profiles.map((profile) => {
+      const user = profile.userId as unknown as {
+        _id: mongoose.Types.ObjectId;
+      };
+
+      return user._id;
+    });
+
+    const existingConnections = await Connection.find({
+      $or: [
+        {
+          senderId: req.userId,
+          receiverId: { $in: discoveredUserIds },
+        },
+        {
+          receiverId: req.userId,
+          senderId: { $in: discoveredUserIds },
+        },
+      ],
+    }).select("senderId receiverId status");
+
+    const connectionMap = new Map(
+      existingConnections.map((connection) => {
+        const otherUserId =
+          connection.senderId.toString() === req.userId
+            ? connection.receiverId.toString()
+            : connection.senderId.toString();
+
+        let status = "none";
+
+        if (connection.status === "accepted") {
+          status = "connected";
+        } else if (connection.status === "pending") {
+          status =
+            connection.senderId.toString() === req.userId
+              ? "outgoing_pending"
+              : "incoming_pending";
+        }
+
+        return [
+          otherUserId,
+          {
+            status,
+            connectionId: connection._id.toString(),
+          },
+        ];
+      })
+    );
+
+    const data = profiles.map(profile => {
+      const user = profile.userId as unknown as {
+        _id: mongoose.Types.ObjectId;
+        firstName: string;
+        lastName: string;
+        role: UserRole;
+      };
+
+      const connection = connectionMap.get(user._id.toString());
+
+      return {
+        userId: user._id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        role: user.role,
+        headline: profile.headline ?? null,
+        location: profile.location ?? null,
+        profilePicture: profile.profilePicture ?? null,
+        skills: profile.skills,
+        interests: profile.interests,
+        connectionStatus: connection?.status ?? "none",
+        connectionId: connection?.connectionId ?? null,
+      };
+    });
+
+    res.status(200).json({
+      success: true,
+      data,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    })
+  } catch (error) {
+    console.error("Discover people error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to discover people",
+    });
+  }
+}
 
 /*
 POST   /conversations
