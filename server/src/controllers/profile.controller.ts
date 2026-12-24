@@ -292,9 +292,29 @@ export const getPublicProfile = async (req: AuthRequest, res: Response): Promise
       return;
     };
 
+    const user = await User.findById(userId).select(
+      "firstName lastName role"
+    );
+
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+      return;
+    }
+
     res.status(200).json({
       success: true,
-      data: profile
+      data: {
+        user: {
+          userId: user._id,
+          firstName: user.firstName,
+          lastName: user.lastName,
+          role: user.role,
+        },
+        profile
+      }
     })
   } catch (error) {
     console.error(error);

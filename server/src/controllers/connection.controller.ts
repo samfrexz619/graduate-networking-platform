@@ -722,6 +722,46 @@ export const discoverPeople = async (req: AuthRequest, res: Response) => {
       };
     }
 
+    // const [auditedUsers, auditedProfiles] = await Promise.all([
+    //   User.find({
+    //     _id: { $ne: req.userId },
+    //     isVerified: true,
+    //     role: { $in: allowedRoles },
+    //   }).select("_id firstName lastName role"),
+
+    //   Profile.find({
+    //     isPublic: true,
+    //   }).select("userId isPublic"),
+    // ]);
+
+    // const eligibleUserIds = new Set(
+    //   auditedUsers.map((user) => user._id.toString())
+    // );
+
+    // const publicProfileUserIds = new Set(
+    //   auditedProfiles.map((profile) => profile.userId.toString())
+    // );
+
+    // console.log("DISCOVERY USER AUDIT:", {
+    //   currentUserId: req.userId,
+
+    //   eligibleUsers: auditedUsers.map((user) => ({
+    //     id: user._id.toString(),
+    //     name: `${user.firstName} ${user.lastName}`,
+    //     role: user.role,
+    //     hasPublicProfile: publicProfileUserIds.has(
+    //       user._id.toString()
+    //     ),
+    //   })),
+
+    //   publicProfiles: auditedProfiles.map((profile) => ({
+    //     userId: profile.userId.toString(),
+    //     isEligibleUser: eligibleUserIds.has(
+    //       profile.userId.toString()
+    //     ),
+    //   })),
+    // });
+
     const eligibleUsers = await User.distinct("_id", userFilter);
 
     const finalProfileFilter = {

@@ -18,9 +18,17 @@ const profileSeeds: Array<{
         bio: "Interested in building useful software and learning from experienced engineers.",
         skills: ["TypeScript", "JavaScript", "React"],
         interests: ["Web development", "Open source"],
-        careerGoals: ["Become a full-stack developer"],
+        careerGoals: [
+          {
+            "targetRole": "Senior Full Stack Engineer",
+            "description": "Lead development teams and architect scalable products while mentoring junior developers.",
+            "preferredLocations": ["Colombo, Sri Lanka", "Remote", "Singapore"],
+            "preferredIndustries": ["SaaS", "FinTech", "AI/ML"]
+          },
+        ],
         location: "London",
         isPublic: true,
+        profileCompletionPercentage: 0
       }
     },
     {
@@ -30,9 +38,10 @@ const profileSeeds: Array<{
         bio: "Early-career developer focused on backend systems.",
         skills: ["Node.js", "TypeScript", "MongoDB"],
         interests: ["Backend engineering", "Cloud computing"],
-        careerGoals: ["Grow as a backend engineer"],
+        // careerGoals: ["Grow as a backend engineer"],
         location: "Manchester",
         isPublic: true,
+        profileCompletionPercentage: 0
       },
     },
     {
@@ -42,9 +51,10 @@ const profileSeeds: Array<{
         bio: "Building practical projects while developing my programming skills.",
         skills: ["JavaScript", "HTML", "CSS"],
         interests: ["Frontend development", "UI design"],
-        careerGoals: ["Find a junior developer role"],
+        // careerGoals: ["Find a junior developer role"],
         location: "Birmingham",
         isPublic: true,
+        profileCompletionPercentage: 0
       },
     },
   ];
@@ -85,8 +95,17 @@ async function seedProfiles(): Promise<void> {
 
       await User.updateOne(
         { _id: user._id },
-        { $set: { profileCompleted: true } }
-      )
+        {
+          $set: {
+            profileCompleted: profile.profileCompletionPercentage >= 80,
+          },
+        }
+      );
+
+      // await User.updateOne(
+      //   { _id: user._id },
+      //   { $set: { profileCompleted: true } }
+      // )
     }
     console.log(`Seeded ${profileSeeds.length} profiles successfully.`);
   } catch (error) {

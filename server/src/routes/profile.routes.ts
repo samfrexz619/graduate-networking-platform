@@ -10,6 +10,6 @@ const router = Router();
 router.post("/", protect, createProfile);
 router.patch("/", protect, updateProfile);
 router.get("/me", protect, getMyProfile);
-router.get("/:userId", getPublicProfile);
+router.get("/:userId", protect, getPublicProfile);
 
 export default router;
