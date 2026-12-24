@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import PeopleDiscovery from "./PeopleDiscovery";
 import MyConnections from './MyConnections';
+import ConnectionRequests from './ConnectionRequests';
 
 
 
@@ -73,14 +74,7 @@ const NetworkPage = () => {
           // </div>
         }
 
-        {activeTab === "requests" && (
-          <div className="rounded-lg border p-8 text-center">
-            <h2 className="font-semibold">Connection requests</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Incoming and outgoing requests will appear here.
-            </p>
-          </div>
-        )}
+        {activeTab === "requests" && <ConnectionRequests />}
 
         {activeTab === "mentors" && (
           <div className="rounded-lg border p-8 text-center">

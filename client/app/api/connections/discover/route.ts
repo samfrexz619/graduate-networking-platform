@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
-        cookie: cookie
+        Cookie: cookie
       },
       cache: "no-store"
     });

@@ -31,7 +31,7 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
-        ...(cookie && { Cookie: cookie })
+        Cookie: cookie
       },
       cache: "no-store"
     });
