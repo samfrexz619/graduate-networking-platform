@@ -5,6 +5,7 @@ import { Profile } from "../models/Profile.js";
 import { User } from "../models/User.js";
 import { isValidObjectId } from "../utils/helper.js";
 import { calculateProfileCompletion } from "../utils/profileCompletion.js";
+import { Connection } from "../models/Connection.js";
 
 
 export const createProfile = async (req: AuthRequest, res: Response): Promise<void> => {
@@ -304,6 +305,45 @@ export const getPublicProfile = async (req: AuthRequest, res: Response): Promise
       return;
     }
 
+    if (!req.userId) {
+      res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
+      return;
+    }
+
+    const currentUserId = new mongoose.Types.ObjectId(req.userId);
+    const targetUserId = new mongoose.Types.ObjectId(userId);
+
+    const existingConnection = await Connection.findOne({
+      $or: [
+        { senderId: currentUserId, receiverId: targetUserId },
+        { senderId: targetUserId, receiverId: currentUserId },
+      ],
+    }).select("_id senderId status");
+
+    let connectionStatus:
+      | "none"
+      | "outgoing_pending"
+      | "incoming_pending"
+      | "connected" = "none";
+
+    let connectionId: string | null = null;
+
+    if (existingConnection) {
+      connectionId = existingConnection._id.toString();
+
+      if (existingConnection.status === "accepted") {
+        connectionStatus = "connected";
+      } else if (existingConnection.status === "pending") {
+        connectionStatus =
+          existingConnection.senderId.toString() === req.userId
+            ? "outgoing_pending"
+            : "incoming_pending";
+      }
+    }
+
     res.status(200).json({
       success: true,
       data: {
@@ -313,9 +353,24 @@ export const getPublicProfile = async (req: AuthRequest, res: Response): Promise
           lastName: user.lastName,
           role: user.role,
         },
-        profile
-      }
-    })
+        profile,
+        connectionStatus,
+        connectionId,
+      },
+    });
+
+    // res.status(200).json({
+    //   success: true,
+    //   data: {
+    //     user: {
+    //       userId: user._id,
+    //       firstName: user.firstName,
+    //       lastName: user.lastName,
+    //       role: user.role,
+    //     },
+    //     profile
+    //   }
+    // })
   } catch (error) {
     console.error(error);
 

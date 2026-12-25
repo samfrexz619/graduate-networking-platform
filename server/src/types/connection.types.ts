@@ -1,4 +1,4 @@
-import type { Document, Types } from "mongoose";
+import type { Types } from "mongoose";
 
 
 export const ConnectionStatusValues = [
@@ -11,7 +11,8 @@ export const ConnectionStatusValues = [
 export type ConnectionStatus = typeof ConnectionStatusValues[number];
 
 
-export interface IConnection extends Document {
+export interface IConnection {
+  _id: Types.ObjectId;
   senderId: Types.ObjectId;
   receiverId: Types.ObjectId;
   status: ConnectionStatus;
