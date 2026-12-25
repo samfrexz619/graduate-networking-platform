@@ -7,6 +7,7 @@ import { Connection } from "../models/Connection.js";
 import type { PopulatedUser } from "../types/connection.types.js";
 import { Notification } from "../models/Notification.js";
 import { createNotification } from "../services/notification.service.js";
+import { recommendNetworkingPeople } from "../services/ntework/networking-recommendation.service.js";
 
 
 
@@ -875,6 +876,194 @@ export const discoverPeople = async (req: AuthRequest, res: Response) => {
     });
   }
 }
+
+
+export const getNetworkingRecommendations = async (
+  req: AuthRequest,
+  res: Response,
+) => {
+  try {
+    if (!req.userId) {
+      res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
+      return;
+    }
+
+    const limit = Math.min(
+      50,
+      Math.max(
+        1,
+        Number.parseInt(String(req.query.limit ?? "12"), 10) || 12,
+      ),
+    );
+
+    // Retrieve the current user's profile.
+    const currentProfile = await Profile.findOne({
+      userId: req.userId,
+    });
+
+    if (!currentProfile) {
+      res.status(200).json({
+        success: true,
+        data: [],
+        total: 0,
+        message:
+          "Complete your profile to receive networking recommendations",
+      });
+      return;
+    }
+
+    const allowedRoles = [
+      UserRole.STUDENT,
+      UserRole.GRADUATE,
+      UserRole.MENTOR,
+      UserRole.RECRUITER,
+    ];
+
+    // Find verified users, excluding the current user.
+    const eligibleUsers = await User.find({
+      _id: { $ne: req.userId },
+      isVerified: true,
+      role: { $in: allowedRoles },
+    }).select("_id firstName lastName role");
+
+    const eligibleUserIds = eligibleUsers.map(
+      (user) => user._id,
+    );
+
+    // Only retrieve public profiles belonging to eligible users.
+    const candidateProfiles = await Profile.find({
+      userId: { $in: eligibleUserIds },
+      isPublic: true,
+    }).select(
+      "userId headline bio skills interests location profilePicture careerGoals experience education",
+    );
+
+    const userMap = new Map(
+      eligibleUsers.map((user) => [
+        user._id.toString(),
+        user,
+      ]),
+    );
+
+    const profileMap = new Map(
+      candidateProfiles.map((profile) => [
+        profile.userId.toString(),
+        profile,
+      ]),
+    );
+
+    // Rank all eligible candidates before applying the limit.
+    const rankedCandidates = recommendNetworkingPeople(
+      currentProfile,
+      candidateProfiles.flatMap((profile) => {
+        const userId = profile.userId.toString();
+        const user = userMap.get(userId);
+
+        if (!user) return [];
+
+        return [{
+          userId,
+          role: user.role,
+          profile,
+        }];
+      }),
+    );
+
+    // Retrieve existing connection records for all ranked candidates.
+    const rankedUserIds = rankedCandidates.map(
+      (candidate) => candidate.userId,
+    );
+
+    const existingConnections = await Connection.find({
+      $or: [
+        {
+          senderId: req.userId,
+          receiverId: { $in: rankedUserIds },
+        },
+        {
+          receiverId: req.userId,
+          senderId: { $in: rankedUserIds },
+        },
+      ],
+    }).select("senderId receiverId status");
+
+    // Build a connection status lookup map.
+    const connectionMap = new Map(
+      existingConnections.map((connection) => {
+        const otherUserId =
+          connection.senderId.toString() === req.userId
+            ? connection.receiverId.toString()
+            : connection.senderId.toString();
+
+        let status = "none";
+
+        if (connection.status === "accepted") {
+          status = "connected";
+        } else if (connection.status === "pending") {
+          status =
+            connection.senderId.toString() === req.userId
+              ? "outgoing_pending"
+              : "incoming_pending";
+        }
+
+        return [otherUserId, status];
+      }),
+    );
+
+    // Exclude accepted connections but retain pending requests.
+    const availableRecommendations = rankedCandidates.filter(
+      (candidate) =>
+        connectionMap.get(candidate.userId) !== "connected",
+    );
+
+    // Apply the limit after ranking and filtering.
+    const topRecommendations = availableRecommendations.slice(
+      0,
+      limit,
+    );
+
+    // Format the recommendation response.
+    const data = topRecommendations.flatMap((recommendation) => {
+      const user = userMap.get(recommendation.userId);
+      const profile = profileMap.get(recommendation.userId);
+
+      if (!user || !profile) return [];
+
+      return [{
+        userId: user._id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        role: user.role,
+        headline: profile.headline ?? null,
+        location: profile.location ?? null,
+        profilePicture: profile.profilePicture ?? null,
+        skills: profile.skills ?? [],
+        interests: profile.interests ?? [],
+        connectionStatus:
+          connectionMap.get(recommendation.userId) ?? "none",
+        matchScore: recommendation.score,
+        matchReasons: recommendation.matchReasons,
+      }];
+    });
+
+    res.status(200).json({
+      success: true,
+      data,
+      total: availableRecommendations.length,
+    });
+  } catch (error) {
+    console.error("Networking recommendations error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to generate networking recommendations",
+    });
+  }
+};
+
 
 /*
 POST   /conversations
