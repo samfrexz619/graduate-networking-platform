@@ -64,10 +64,26 @@ export interface PublicProfileUser {
   role: "student" | "graduate" | "mentor" | "recruiter";
 }
 
+// export interface PublicProfileResponse {
+//   success: boolean;
+//   data: {
+//     user: PublicProfileUser;
+//     profile: IProfile;
+//   };
+// }
+
+export type PublicProfileConnectionStatus =
+  | "none"
+  | "outgoing_pending"
+  | "incoming_pending"
+  | "connected";
+
 export interface PublicProfileResponse {
   success: boolean;
   data: {
     user: PublicProfileUser;
     profile: IProfile;
+    connectionStatus: PublicProfileConnectionStatus;
+    connectionId: string | null;
   };
 }

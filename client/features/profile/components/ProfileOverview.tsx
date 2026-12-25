@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react'
+import React, { type ReactNode } from 'react'
 import type { IProfile, PublicProfileUser } from '../types/profile.types';
 import { useAuth } from '@/hooks/queries/useAuth';
 import ProfileHeader from './ProfileHeader';
@@ -15,11 +15,13 @@ interface ProfileOverviewProps {
   profile: IProfile;
   viewMode?: "owner" | "public";
   profileUser?: PublicProfileUser;
+  headerActions?: ReactNode;
+
 }
 
 
 const ProfileOverview: React.FC<ProfileOverviewProps> = (props) => {
-  const { profile, profileUser, viewMode = "owner" } = props;
+  const { profile, profileUser, viewMode = "owner", headerActions } = props;
 
   const { user } = useAuth();
 
@@ -28,11 +30,6 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = (props) => {
   if (!displayedUser) {
     return null;
   }
-
-
-  // if (!user) {
-  //   return null;
-  // }
 
   return (
     <div className="space-y-5">
@@ -43,6 +40,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = (props) => {
         location={profile.location}
         profilePicture={profile.profilePicture}
         viewMode={viewMode}
+        headerActions={headerActions}
       />
 
       {/* main content */}

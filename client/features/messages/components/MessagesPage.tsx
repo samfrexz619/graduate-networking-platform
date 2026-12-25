@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+
 
 import { useConversations } from "../hooks/useConversations";
 import type { Conversation } from "../types/message.types";
@@ -15,18 +17,51 @@ const MessagesPage: React.FC = () => {
 
   useSocketConnection();
 
+  const searchParams = useSearchParams();
+  const requestedConversationId = searchParams.get("conversationId");
+
   const [selectedConversationId, setSelectedConversationId] =
     useState<string | null>(null);
 
-  const { data } = useConversations();
+  const { data, isFetching } = useConversations();
+
+  // Tracks which URL conversation has already been applied.
+  const appliedConversationId = useRef<string | null>(null);
 
   const conversations = data?.data ?? [];
 
   useEffect(() => {
-    if (!selectedConversationId && conversations.length > 0) {
-      setSelectedConversationId(conversations[0].conversationId)
+    if (requestedConversationId) {
+      // Do not repeatedly override the user's manual selection.
+      if (appliedConversationId.current === requestedConversationId) {
+        return;
+      }
+
+      const requestedConversation = conversations.find(
+        (conversation) =>
+          conversation.conversationId === requestedConversationId
+      );
+
+      if (requestedConversation) {
+        setSelectedConversationId(requestedConversation.conversationId);
+        appliedConversationId.current = requestedConversationId;
+        return;
+      }
+
+      // Wait for the conversations request to finish before
+      // deciding that the requested conversation is unavailable.
+      if (isFetching) return;
+
+      appliedConversationId.current = requestedConversationId;
+      return;
     }
-  }, [conversations, selectedConversationId]);
+
+    // Normal Messages page behaviour when no conversation is in the URL.
+    if (!selectedConversationId && conversations.length > 0) {
+      setSelectedConversationId(conversations[0].conversationId);
+    }
+
+  }, [conversations, selectedConversationId, isFetching, requestedConversationId]);
 
   const selectedConversation: Conversation | null =
     conversations.find(conversation => conversation.conversationId === selectedConversationId) ?? null;

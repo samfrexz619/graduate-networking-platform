@@ -4,6 +4,8 @@
 import React from "react";
 import { usePublicProfile } from "../hooks/queries/usePublicProfile";
 import ProfileOverview from "./ProfileOverview";
+import PublicProfileActions from "@/features/connections/components/network/PublicProfileActions";
+
 
 interface PublicProfilePageProps {
   userId: string;
@@ -86,6 +88,12 @@ const PublicProfilePage: React.FC<PublicProfilePageProps> = ({
       profile={data.data.profile}
       profileUser={data.data.user}
       viewMode="public"
+      headerActions={
+        <PublicProfileActions
+          userId={data.data.user.userId}
+          connectionStatus={data.data.connectionStatus}
+        />
+      }
     />
   );
 };

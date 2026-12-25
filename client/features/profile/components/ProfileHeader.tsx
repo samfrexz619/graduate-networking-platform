@@ -1,6 +1,6 @@
-import Image from 'next/image';
+import React, { type ReactNode } from 'react'
+// import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react'
 
 
 
@@ -12,6 +12,7 @@ interface ProfileHeaderProps {
   location?: string;
   profilePicture?: string;
   viewMode?: "owner" | "public";
+  headerActions?: ReactNode;
 }
 
 const ProfileHeader: React.FC<ProfileHeaderProps> = (props) => {
@@ -22,7 +23,8 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = (props) => {
     headline,
     location,
     profilePicture,
-    viewMode = "owner"
+    viewMode = "owner",
+    headerActions
   } = props;
 
   const initials = `${firstName.charAt(0)}${lastName.charAt(0)}`
@@ -64,8 +66,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = (props) => {
             )}
           </div>
         </div>
-
-        {viewMode === "owner" && (
+        {viewMode === "owner" ? (
           <Link
             href="/profile/edit"
             className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary/90"
@@ -73,7 +74,18 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = (props) => {
             <span aria-hidden="true">✎</span>
             Edit Profile
           </Link>
+        ) : (
+          headerActions
         )}
+        {/* {viewMode === "owner" && (
+          <Link
+            href="/profile/edit"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+          >
+            <span aria-hidden="true">✎</span>
+            Edit Profile
+          </Link>
+        )} */}
       </div>
     </section>
   )
