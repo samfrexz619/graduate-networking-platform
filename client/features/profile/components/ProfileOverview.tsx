@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react'
-import type { IProfile } from '../types/profile.types';
+import type { IProfile, PublicProfileUser } from '../types/profile.types';
 import { useAuth } from '@/hooks/queries/useAuth';
 import ProfileHeader from './ProfileHeader';
 import AboutSection from './AboutSection';
@@ -13,25 +13,36 @@ import { ProfileSidebar } from './ProfileSidebar';
 
 interface ProfileOverviewProps {
   profile: IProfile;
+  viewMode?: "owner" | "public";
+  profileUser?: PublicProfileUser;
 }
 
 
-const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
+const ProfileOverview: React.FC<ProfileOverviewProps> = (props) => {
+  const { profile, profileUser, viewMode = "owner" } = props;
 
   const { user } = useAuth();
 
-  if (!user) {
+  const displayedUser = viewMode === "public" ? profileUser : user;
+
+  if (!displayedUser) {
     return null;
   }
+
+
+  // if (!user) {
+  //   return null;
+  // }
 
   return (
     <div className="space-y-5">
       <ProfileHeader
-        firstName={user.firstName}
-        lastName={user.lastName}
+        firstName={displayedUser.firstName}
+        lastName={displayedUser.lastName}
         headline={profile.headline}
         location={profile.location}
         profilePicture={profile.profilePicture}
+        viewMode={viewMode}
       />
 
       {/* main content */}
@@ -43,7 +54,7 @@ const ProfileOverview: React.FC<ProfileOverviewProps> = ({ profile }) => {
           <ExperienceSection profile={profile} />
         </div>
         {/* right col */}
-        <ProfileSidebar profile={profile} />
+        <ProfileSidebar profile={profile} viewMode={viewMode} />
       </section>
     </div>
   )

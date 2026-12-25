@@ -1,14 +1,14 @@
 
-import React from 'react';
+"use client";
+
+import React from "react";
+import Link from "next/link";
 import type { DiscoverPerson } from "../../types/connection.types";
-
-
-
+import { useSendConnectionRequest } from "../../hooks/useConnections";
 
 interface PersonCardProps {
   person: DiscoverPerson;
 }
-
 
 const connectionLabels = {
   none: "Not connected",
@@ -17,10 +17,18 @@ const connectionLabels = {
   connected: "Connected",
 } as const;
 
-
 const PersonCard: React.FC<PersonCardProps> = ({ person }) => {
-
   const fullName = `${person.firstName} ${person.lastName}`;
+
+  const sendRequest = useSendConnectionRequest();
+
+  const isSending =
+    sendRequest.isPending &&
+    sendRequest.variables === person.userId;
+
+  const handleSendRequest = () => {
+    sendRequest.mutate(person.userId);
+  };
 
   return (
     <article className="flex flex-col gap-4 rounded-xl border bg-card p-5">
@@ -77,23 +85,68 @@ const PersonCard: React.FC<PersonCardProps> = ({ person }) => {
         </div>
       )}
 
-      <div className="flex items-center justify-between border-t pt-4">
+      {sendRequest.isError &&
+        sendRequest.variables === person.userId && (
+          <p className="text-sm text-destructive" role="alert">
+            {sendRequest.error instanceof Error
+              ? sendRequest.error.message
+              : "Unable to send connection request. Please try again."}
+          </p>
+        )}
+
+      {/* <div className="flex items-center justify-between gap-3 border-t pt-4">
         <span className="text-xs text-muted-foreground">
           {connectionLabels[person.connectionStatus]}
         </span>
 
-        <span className="text-xs font-medium text-primary">
-          {person.connectionStatus === "connected"
-            ? "Your connection"
-            : person.connectionStatus === "outgoing_pending"
-              ? "Awaiting response"
-              : person.connectionStatus === "incoming_pending"
-                ? "Respond to request"
-                : "Discover profile"}
+        {person.connectionStatus === "none" && (
+          <button
+            type="button"
+            onClick={handleSendRequest}
+            disabled={isSending}
+            className="rounded-lg bg-primary px-4 py-2 text-xs font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isSending ? "Sending..." : "Connect"}
+          </button>
+        )}
+
+        {person.connectionStatus === "outgoing_pending" && (
+          <button
+            type="button"
+            disabled
+            className="cursor-not-allowed rounded-lg border px-4 py-2 text-xs font-medium text-muted-foreground"
+          >
+            Request sent
+          </button>
+        )}
+
+        {person.connectionStatus === "incoming_pending" && (
+          <span className="text-xs font-medium text-primary">
+            Review in Requests
+          </span>
+        )}
+
+        {person.connectionStatus === "connected" && (
+          <span className="text-xs font-medium text-green-600">
+            Connected
+          </span>
+        )}
+      </div> */}
+
+      <div className="flex items-center justify-between gap-3 border-t pt-4">
+        <span className="text-xs text-muted-foreground">
+          {connectionLabels[person.connectionStatus]}
         </span>
+
+        <Link
+          href={`/network/${person.userId}`}
+          className="text-xs font-medium text-primary hover:underline"
+        >
+          View profile
+        </Link>
       </div>
     </article>
   );
-}
+};
 
 export default PersonCard;

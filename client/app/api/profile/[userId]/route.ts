@@ -16,7 +16,14 @@ export async function GET(
 
     const cookie = req.headers.get("cookie");
 
-    const backendResponse = await fetch(`${BACKEND_API_URL}/api/v1/profile/${userId}`, {
+    if (!userId) {
+      return NextResponse.json(
+        { success: false, message: "User ID is required." },
+        { status: 400 }
+      );
+    }
+
+    const backendResponse = await fetch(`${BACKEND_API_URL}/api/v1/profile/${encodeURIComponent(userId)}`, {
       method: "GET",
       headers: {
         ...(cookie && { Cookie: cookie })

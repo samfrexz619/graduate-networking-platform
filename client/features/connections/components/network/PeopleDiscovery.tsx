@@ -36,7 +36,7 @@ const PeopleDiscovery = () => {
     error,
     isFetching,
   } = useDiscoverPeople(filters);
-
+  // console.log("DISCOVERY RESPONSE:", data);
   function clearFilters() {
     setSearch("");
     setRole("");

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { acceptConnectionRequest, cancelConnectionRequest, getConnections, getPendingConnections, rejectConnectionRequest } from "../api/connection.api";
+import { acceptConnectionRequest, cancelConnectionRequest, getConnections, getPendingConnections, rejectConnectionRequest, sendConnectionRequest } from "../api/connection.api";
 import { connectionKeys } from "./connection.keys";
 
 
@@ -66,4 +66,22 @@ export function useCancelConnectionRequest() {
     mutationFn: cancelConnectionRequest,
     onSuccess: invalidate,
   });
+}
+
+export function useSendConnectionRequest() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: sendConnectionRequest,
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: connectionKeys.all
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: connectionKeys.pending(),
+      });
+    }
+  })
 }

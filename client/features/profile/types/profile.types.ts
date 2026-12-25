@@ -56,3 +56,18 @@ export interface ProfileResponse {
   message: string;
   data: IProfile;
 }
+
+export interface PublicProfileUser {
+  userId: string;
+  firstName: string;
+  lastName: string;
+  role: "student" | "graduate" | "mentor" | "recruiter";
+}
+
+export interface PublicProfileResponse {
+  success: boolean;
+  data: {
+    user: PublicProfileUser;
+    profile: IProfile;
+  };
+}

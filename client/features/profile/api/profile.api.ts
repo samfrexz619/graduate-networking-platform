@@ -1,6 +1,6 @@
 import { apiRequest } from "@/lib/api";
 import { ApiError } from "@/features/auth/utils/ApiError";
-import { IProfile, ProfileResponse } from "../types/profile.types";
+import { IProfile, ProfileResponse, PublicProfileResponse } from "../types/profile.types";
 
 
 
@@ -34,8 +34,8 @@ export async function updateProfile(payload: Partial<IProfile>): Promise<Profile
   });
 }
 
-export async function getPublicProfile(userId: string): Promise<ProfileResponse> {
-  return apiRequest<ProfileResponse>(`/profile/${encodeURIComponent(userId)}`, {
+export async function getPublicProfile(userId: string): Promise<PublicProfileResponse> {
+  return apiRequest<PublicProfileResponse>(`/profile/${encodeURIComponent(userId)}`, {
     method: "GET"
   })
 }

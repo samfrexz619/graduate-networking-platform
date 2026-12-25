@@ -66,3 +66,12 @@ export async function cancelConnectionRequest(connectionId: string) {
     }
   );
 }
+
+export async function sendConnectionRequest(userId: string) {
+  return apiRequest(
+    `/connections/${userId}`,
+    {
+      method: "POST",
+    }
+  );
+}
