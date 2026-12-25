@@ -85,6 +85,32 @@ const PersonCard: React.FC<PersonCardProps> = ({ person }) => {
         </div>
       )}
 
+      {person.matchScore !== undefined && (
+        <div className="space-y-2 rounded-lg bg-muted/50 p-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium">
+              Match relevance
+            </span>
+            <span className="text-sm font-semibold text-primary">
+              {person.matchScore}%
+            </span>
+          </div>
+
+          {person.matchReasons && person.matchReasons.length > 0 && (
+            <ul className="space-y-1">
+              {person.matchReasons.map((reason) => (
+                <li
+                  key={reason}
+                  className="text-xs text-muted-foreground"
+                >
+                  • {reason}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       {sendRequest.isError &&
         sendRequest.variables === person.userId && (
           <p className="text-sm text-destructive" role="alert">

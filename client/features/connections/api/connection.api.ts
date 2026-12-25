@@ -1,6 +1,6 @@
 
 import { apiRequest } from "@/lib/api";
-import type { ConnectionsResponse, DiscoverPeopleFilters, DiscoverPeopleResponse, PendingConnectionsResponse } from "../types/connection.types";
+import type { ConnectionsResponse, DiscoverPeopleFilters, DiscoverPeopleResponse, NetworkingRecommendationsResponse, PendingConnectionsResponse } from "../types/connection.types";
 
 export async function getConnections(): Promise<ConnectionsResponse> {
   return apiRequest<ConnectionsResponse>("/connections", {
@@ -73,5 +73,16 @@ export async function sendConnectionRequest(userId: string) {
     {
       method: "POST",
     }
+  );
+}
+
+export async function getNetworkingRecommendations(
+  limit = 12,
+): Promise<NetworkingRecommendationsResponse> {
+  return apiRequest<NetworkingRecommendationsResponse>(
+    `/connections/recommendations?limit=${limit}`,
+    {
+      method: "GET",
+    },
   );
 }

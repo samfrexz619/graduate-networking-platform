@@ -6,15 +6,25 @@ import type {
   DiscoverableRole,
   DiscoverPeopleFilters,
 } from "../../types/connection.types";
+import { useNetworkingRecommendations } from '../../hooks/useNetworkingRecommendations';
 
 const roles: { label: string; value: DiscoverableRole | "" }[] = [
   { label: "All people", value: "" },
   { label: "Students", value: "student" },
   { label: "Graduates", value: "graduate" },
   { label: "Mentors", value: "mentor" },
+  { label: "Recruiters", value: "recruiter" },
 ];
 
 const PeopleDiscovery = () => {
+
+  const {
+    data: recommendationsData,
+    isPending: recommendationsPending,
+    isError: recommendationsError,
+  } = useNetworkingRecommendations(6);
+
+  const recommendedPeople = recommendationsData?.data ?? [];
 
   const [search, setSearch] = useState("");
   const [role, setRole] = useState<DiscoverableRole | "">("");
@@ -72,6 +82,54 @@ const PeopleDiscovery = () => {
           Connect with students, graduates and professionals
           who share your interests and career ambitions.
         </p>
+      </div>
+
+      {/* Personalised networking recommendations */}
+      <div className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold">
+            Recommended for you
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            People selected based on your skills, career goals,
+            interests and professional relevance.
+          </p>
+        </div>
+
+        {recommendationsPending && (
+          <p className="py-6 text-center text-sm text-muted-foreground">
+            Finding people who match your career interests...
+          </p>
+        )}
+
+        {recommendationsError && (
+          <p className="rounded-lg border p-4 text-sm text-muted-foreground">
+            We couldn't load your recommendations. You can still
+            explore people using the directory below.
+          </p>
+        )}
+
+        {!recommendationsPending &&
+          !recommendationsError &&
+          recommendedPeople.length === 0 && (
+            <div className="rounded-xl border p-6 text-center">
+              <p className="font-medium">
+                No recommendations yet
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Add skills, interests and career goals to your profile
+                to receive more relevant networking recommendations.
+              </p>
+            </div>
+          )}
+
+        {recommendedPeople.length > 0 && (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {recommendedPeople.map((person) => (
+              <PersonCard key={person.userId} person={person} />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Search and filters */}

@@ -7,7 +7,8 @@ export type ConnectionStatus =
 export type DiscoverableRole =
   | "student"
   | "graduate"
-  | "mentor";
+  | "mentor"
+  | "recruiter";
 
 export interface DiscoverPerson {
   userId: string;
@@ -21,6 +22,10 @@ export interface DiscoverPerson {
   interests: string[];
   connectionStatus: ConnectionStatus;
   connectionId: string | null;
+
+  // Available when the person comes from recommendations.
+  matchScore?: number;
+  matchReasons?: string[];
 }
 
 export interface DiscoverPeopleFilters {
@@ -87,3 +92,12 @@ export interface PendingConnectionsResponse {
     outgoing: OutgoingConnectionRequest[];
   };
 }
+
+export interface NetworkingRecommendationsResponse {
+  success: boolean;
+  data: DiscoverPerson[];
+  total: number;
+  message?: string;
+}
+
+
