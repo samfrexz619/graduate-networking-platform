@@ -1016,6 +1016,7 @@ export const getNetworkingRecommendations = async (
     // Exclude accepted connections but retain pending requests.
     const availableRecommendations = rankedCandidates.filter(
       (candidate) =>
+        candidate.score >= 40 &&
         connectionMap.get(candidate.userId) !== "connected",
     );
 
