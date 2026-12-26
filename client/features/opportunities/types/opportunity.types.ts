@@ -92,3 +92,49 @@ export interface OpportunityFilters {
   page?: number;
   limit?: number;
 }
+
+export type SeniorityCompatibility =
+  | "aligned"
+  | "possible_mismatch"
+  | "unknown";
+
+export type RecommendationSuitability =
+  | "strong_match"
+  | "potential_match"
+  | "relevant_seniority_mismatch"
+  | "limited_match";
+
+export interface OpportunitySkillBreakdown {
+  score: number;
+  matchedRequired: string[];
+  missingRequired: string[];
+  matchedPreferred: string[];
+  missingPreferred: string[];
+}
+
+export interface OpportunityMatchBreakdown {
+  skills: OpportunitySkillBreakdown;
+  careerGoals: number;
+  interests: number;
+  industry: number;
+  location: number;
+  totalWeight: number;
+}
+
+export interface OpportunityRecommendation {
+  opportunity: Opportunity;
+  matchScore: number;
+  matchReasons: string[];
+  matchBreakdown: OpportunityMatchBreakdown;
+  seniorityCompatibility: SeniorityCompatibility;
+  recommendationSuitability: RecommendationSuitability;
+  matchedTargetRoles: string[];
+  matchedInterestCategories: string[];
+}
+
+export interface OpportunityRecommendationsResponse {
+  success: boolean;
+  data: OpportunityRecommendation[];
+  total: number;
+  message?: string;
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createOpportunity, deleteOpportunity, getMyOpportunities, getOpportunityById, getPublishedOpportunities, updateOpportunity } from "../api/opportunity.api";
+import { createOpportunity, deleteOpportunity, getMyOpportunities, getOpportunityById, getOpportunityRecommendations, getPublishedOpportunities, updateOpportunity } from "../api/opportunity.api";
 import { opportunityKeys } from "./opportunity.keys";
 import { OpportunityFilters, OpportunityListResponse } from "../types/opportunity.types";
 
@@ -77,7 +77,7 @@ export function usePublishedOpportunities(
     queryKey: opportunityKeys.published(filters),
     queryFn: () => getPublishedOpportunities(filters),
     staleTime: 5 * 60 * 1000,
-  })
+  });
 };
 
 export function useOpportunity(id: string) {
@@ -95,5 +95,13 @@ export function useOpportunity(id: string) {
       }
       return failureCount < 2;
     }
+  })
+}
+
+export function useOpportunityRecommendations(limit = 10) {
+  return useQuery({
+    queryKey: opportunityKeys.recommendations(limit),
+    queryFn: () => getOpportunityRecommendations(limit),
+    staleTime: 5 * 60 * 1000
   })
 }

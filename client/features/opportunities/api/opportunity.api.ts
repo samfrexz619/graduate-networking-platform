@@ -6,6 +6,7 @@ import type {
   OpportunityListResponse,
   SingleOpportunityResponse,
   OpportunityFilters,
+  OpportunityRecommendationsResponse,
 } from "../types/opportunity.types";
 
 export async function getMyOpportunities(): Promise<OpportunityListResponse> {
@@ -62,4 +63,19 @@ export async function getPublishedOpportunities(
 
 export async function getOpportunityById(id: string): Promise<SingleOpportunityResponse> {
   return apiRequest<SingleOpportunityResponse>(`/opportunities/${id}`)
+}
+
+export async function getOpportunityRecommendations(
+  limit = 10
+): Promise<OpportunityRecommendationsResponse> {
+  const params = new URLSearchParams({
+    limit: String(limit),
+  });
+
+  return apiRequest<OpportunityRecommendationsResponse>(
+    `/opportunities/recommendations?${params.toString()}`,
+    {
+      method: "GET",
+    }
+  );
 }
