@@ -49,7 +49,7 @@ export class OpportunityService {
     if (type) query.type = type;
     if (industry) query.industry = new RegExp(escapeRegex(industry), "i");
     if (location) query.location = new RegExp(escapeRegex(location), "i");
-    if (workMode) query.WorkMode = workMode;
+    if (workMode) query.workMode = workMode;
 
     if (search?.trim()) {
       const searchRegex = new RegExp(escapeRegex(search.trim()), "i");

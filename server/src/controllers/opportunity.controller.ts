@@ -10,6 +10,7 @@ import type {
   UpdateOpportunityInput,
   OpportunityFilters,
 } from "../types/opportunity.types.js";
+import { opportunityMatchingService } from "../services/opportunityMatching.service.js";
 
 
 const isRecruiter = async (userId: string) => {
@@ -524,3 +525,45 @@ export const deleteOpportunity = async (
     });
   }
 }
+
+
+// GET /api/v1/opportunities/recommendations
+export const getOpportunityRecommendations = async (
+  req: AuthRequest,
+  res: Response
+) => {
+  try {
+    if (!req.userId) {
+      res.status(401).json({
+        success: false,
+        message: "Unauthorized.",
+      });
+      return;
+    }
+
+    const requestedLimit = Number(req.query.limit);
+    const limit = Number.isFinite(requestedLimit)
+      ? requestedLimit
+      : 10;
+
+    const result =
+      await opportunityMatchingService.getRecommendations(
+        req.userId,
+        limit
+      );
+
+    res.status(200).json({
+      success: true,
+      data: result.recommendations,
+      total: result.total,
+      message: result.message,
+    });
+  } catch (error) {
+    console.error("Get opportunity recommendations error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to retrieve opportunity recommendations.",
+    });
+  }
+};
