@@ -22,7 +22,6 @@ import { useConnections } from "@/features/connections/hooks/useConnections";
 import { useCareerRecommendations } from "@/features/careers/hooks/useCareerRecommendations";
 import { useOpportunityRecommendations } from "@/features/opportunities/hooks/useOpportunities";
 import { useProfile } from "@/features/profile/hooks/queries/useProfile";
-// import { useProfile } from "@/features/profile/hooks/useProfile";
 
 const GraduateDashboardView = () => {
   const {

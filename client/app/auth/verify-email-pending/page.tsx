@@ -1,13 +1,13 @@
+import React, { Suspense } from 'react';
 import VerifyEmailPending from '@/features/auth/components/VerifyEmailPending';
-import React from 'react';
 
-interface Props {
 
-}
 
-const VerifyEmailPendingPage: React.FC<Props> = (props) => {
+const VerifyEmailPendingPage: React.FC = () => {
   return (
-    <VerifyEmailPending />
+    <Suspense fallback={<div>loading...</div>}>
+      <VerifyEmailPending />
+    </Suspense>
   );
 }
 
