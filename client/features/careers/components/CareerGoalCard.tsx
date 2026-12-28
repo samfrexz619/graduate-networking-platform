@@ -10,9 +10,9 @@ import CareerSkills from "./CareerSkills";
 import CareerNextSteps from "./CareerNextSteps";
 import {
   getSuitabilityLabel,
-  getSuitabilityVariant,
 } from "../utils/career.utils";
 import { cn } from 'cn';
+import SkillGapAnalysis from './SkillGapAnalysis';
 
 
 interface CareerGoalCardProps {
@@ -29,7 +29,16 @@ const suitabilityStyles = {
 
 const CareerGoalCard: React.FC<CareerGoalCardProps> = ({ recommendation }) => {
 
-  const { targetRole, suitability } = recommendation;
+  // const { targetRole, suitability } = recommendation;
+  const {
+    targetRole,
+    suitability,
+    matchingSkills,
+    skillsToDevelop,
+    skillGapAnalysis,
+    suggestedOpportunityTypes,
+    recommendedNextSteps,
+  } = recommendation;
 
   return (
     <section className="space-y-5 rounded-xl border bg-white p-6">
@@ -59,6 +68,8 @@ const CareerGoalCard: React.FC<CareerGoalCardProps> = ({ recommendation }) => {
         skillsToDevelop={recommendation.skillsToDevelop}
       />
 
+      <SkillGapAnalysis skillGaps={skillGapAnalysis ?? []} />
+
       <div>
         <div className="mb-3 flex items-center gap-2">
           <Target className="h-5 w-5 text-purple-600" />
@@ -68,7 +79,7 @@ const CareerGoalCard: React.FC<CareerGoalCardProps> = ({ recommendation }) => {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {recommendation.suggestedOpportunityTypes.map((type) => (
+          {suggestedOpportunityTypes.map((type) => (
             <span
               key={type}
               className="rounded-md border px-3 py-2 text-xs text-gray-600"
@@ -80,7 +91,7 @@ const CareerGoalCard: React.FC<CareerGoalCardProps> = ({ recommendation }) => {
       </div>
 
       <CareerNextSteps
-        steps={recommendation.recommendedNextSteps}
+        steps={recommendedNextSteps}
       />
     </section>
   );

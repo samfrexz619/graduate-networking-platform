@@ -94,7 +94,7 @@ const DashboardView: React.FC = () => {
                 )}
 
                 <Link
-                  href="/dashboard/career/recommendations"
+                  href="/career/recommendations"
                   className="text-sm font-semibold text-primary hover:underline"
                 >
                   Explore all recommendations →
@@ -107,7 +107,7 @@ const DashboardView: React.FC = () => {
                 </p>
 
                 <Link
-                  href="/dashboard/career/recommendations"
+                  href="/career/recommendations"
                   className="text-sm font-semibold text-primary hover:underline"
                 >
                   Generate career recommendations →
