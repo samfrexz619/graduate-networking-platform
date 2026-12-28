@@ -115,16 +115,16 @@ export const navigationConfig: Record<UserRole, NavigationItem[]> = {
       href: "/mentor",
       icon: LayoutDashboard,
     },
-    {
-      label: "My Mentees",
-      href: "/mentor/mentees",
-      icon: UsersRound,
-    },
-    {
-      label: "Mentoring Sessions",
-      href: "/mentor/sessions",
-      icon: CalendarDays,
-    },
+    // {
+    //   label: "My Mentees",
+    //   href: "/mentor/mentees",
+    //   icon: UsersRound,
+    // },
+    // {
+    //   label: "Mentoring Sessions",
+    //   href: "/mentor/sessions",
+    //   icon: CalendarDays,
+    // },
     {
       label: "My Profile",
       href: "/profile",
