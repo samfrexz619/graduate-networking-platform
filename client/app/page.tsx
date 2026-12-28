@@ -1,10 +1,6 @@
-import Image from "next/image";
+
+import LandingPage from "@/features/landing/components/LandingPage";
 
 export default function Home() {
-  return (
-    <main>
-      <h1>OrbitGrad</h1>
-      <p>AI-powered professional networking for UK graduates.</p>
-    </main>
-  );
+  return <LandingPage />;
 }
