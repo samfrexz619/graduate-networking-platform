@@ -13,12 +13,12 @@ const seedUsers = async () => {
 
     await User.create([
       {
-        firstName: "lenny",
-        lastName: "salam",
-        email: "salam@test.com",
+        firstName: "dwight",
+        lastName: "tom",
+        email: "tom@test.com",
         password,
         isVerified: true,
-        role: UserRole.RECRUITER
+        role: UserRole.MENTOR
       },
       // {
       //   firstName: "trevor",
