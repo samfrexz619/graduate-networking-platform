@@ -20,6 +20,7 @@ export type WorkMode =
   | "hybrid";
 
 export interface IOpportunity {
+  // _id: Types.ObjectId;
   title: string;
   companyName: string;
   description: string;
